@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang di Website Kami</title>
+    <style>
+        /* CSS untuk halaman utama */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 20px;
+        }
+
+        /* --- CSS Untuk Popup --- */
+
+        /* Lapisan latar belakang gelap di belakang popup */
+        .popup-overlay {
+            position: fixed; /* Tetap di layar bahkan saat di-scroll */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Warna hitam dengan transparansi 70% */
+            display: flex; /* Menggunakan flexbox untuk memposisikan popup di tengah */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* Memastikan popup berada di lapisan paling atas */
+        }
+
+        /* Kotak popup itu sendiri */
+        .popup-box {
+            background-color: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px; /* Lebar maksimum popup */
+            width: 90%; /* Lebar popup di layar kecil */
+            position: relative;
+            cursor: pointer; /* Mengubah kursor menjadi tangan saat di atas popup */
+            animation: fadeIn 0.5s ease-in-out; /* Animasi saat muncul */
+        }
+        
+        /* Judul pengumuman di dalam popup */
+        .popup-box h2 {
+            margin-top: 0;
+            color: #d32f2f; /* Warna merah agar menonjol */
+        }
+        
+        .popup-box p {
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Tombol 'X' untuk menutup popup */
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+        .close-button:hover {
+            color: #d32f2f;
+        }
+        
+        /* Animasi sederhana */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Selamat Datang di Halaman Utama</h1>
+    <p>Ini adalah konten utama dari website Anda. Popup pengumuman akan muncul di atas halaman ini.</p>
+
+    <div id="announcementPopup" class="popup-overlay">
+        <div class="popup-box">
+            <span id="closeBtn" class="close-button">&times;</span>
+            
+            <h2>PENGUMUMAN</h2>
+            <h3>PENETAPAN 10 (SEPULUH) CALON PENERIMA ANUGERAH PADA ANUGERAH KARYA RISET PEMBANGUNAN JAWA TENGAH TAHUN 2025</h3>
+            
+            <p>Klik di sini untuk melihat detail pengumuman</p>
+        </div>
+    </div>
+
+    <script>
+        // Menunggu seluruh halaman dimuat terlebih dahulu
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Mengambil elemen-elemen popup dari HTML berdasarkan ID-nya
+            const popupOverlay = document.getElementById('announcementPopup');
+            const popupBox = document.querySelector('.popup-box'); // Menggunakan querySelector untuk class
+            const closeBtn = document.getElementById('closeBtn');
+
+            // Fungsi untuk mengarahkan ke halaman pengumuman
+            function openAnnouncement() {
+                window.location.href = 'pengumuman.html';
+            }
+
+            // Fungsi untuk menutup popup
+            function closePopup() {
+                popupOverlay.style.display = 'none';
+            }
+
+            // Menambahkan event listener: jika kotak popup diklik, jalankan fungsi openAnnouncement
+            popupBox.addEventListener('click', openAnnouncement);
+
+            // Menambahkan event listener untuk tombol 'X'
+            closeBtn.addEventListener('click', function(event) {
+                // event.stopPropagation() mencegah event klik di tombol 'X'
+                // juga memicu event klik di 'popupBox' di belakangnya.
+                event.stopPropagation(); 
+                closePopup();
+            });
+        });
+    </script>
+
+</body>
+</html>
